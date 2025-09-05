@@ -8,6 +8,8 @@ return {
   opts = {
     servers = {
       lua_ls = {},
+      protols = {},
+      postgres_lsp = {},
     },
   },
   config = function(_, opts)
@@ -31,6 +33,35 @@ return {
       lspconfig[server].setup(config)
     end
 
-    lspconfig["rust_analyzer"].setup({})
+    lspconfig["rust_analyzer"].setup({
+      settings = {
+        ["rust-analyzer"] = {
+          check = {
+            command = "clippy",
+          },
+          checkOnSave = true,
+          diagnostics = {
+            enable = true,
+          },
+          inlayHints = {
+            enable = true,
+            parameterHints = true,
+            typeHints = true,
+            chainingHints = true,
+          },
+          hover = {
+            actions = {
+              enable = true,
+            },
+          },
+          cargo = {
+            allFeatures = true, -- Enable all features for cargo
+          },
+          procMacro = {
+            enable = true, -- Enable proc-macro support
+          },
+        },
+      },
+    })
   end,
 }

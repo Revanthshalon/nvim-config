@@ -6,7 +6,7 @@ return {
   keys = {
     { "<leader>ff", "<cmd>Telescope find_files<cr>", desc = "Telescope Find Files" },
     { "<leader>fg", "<cmd>Telescope live_grep<cr>", desc = "Telescope Search String" },
-    { "<leader>fb", "<cmd>Telescope find_buffers<cr>", desc = "Telescope Find Buffers" },
+    { "<leader>fb", "<cmd>Telescope buffers<cr>", desc = "Telescope Find Buffers" },
   },
   opts = {},
 }
