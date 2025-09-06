@@ -1,6 +1,6 @@
 return {
   "saecki/crates.nvim",
-  event = { "BufReadPost", "BufWritePost", "BufNewFile" },
+  event = { "BufReadPost", "BufWritePost", "BufNewFile", "BufRead Cargo.toml" },
   tag = "stable",
   opts = {
     completion = {
@@ -24,6 +24,13 @@ return {
         min_chars = 3,
         max_results = 8,
       },
+    },
+    lsp = {
+      enabled = true,
+      on_attach = function(client, bufnr) end,
+      actions = true,
+      completion = true,
+      hover = true,
     },
   },
 }

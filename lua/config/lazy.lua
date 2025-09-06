@@ -27,6 +27,7 @@ local keymap = vim.keymap
 
 keymap.set("i", "jk", "<Esc>", { desc = "Exit Insert mode with jk" })
 keymap.set("n", "<leader>pv", "<cmd>Ex<cr>", { desc = "Explore" })
+keymap.set("n", "<leader>nh", "<cmd>nohl<cr>", { desc = "Clear highlight" })
 
 local opt = vim.opt
 

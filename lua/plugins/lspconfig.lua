@@ -10,6 +10,29 @@ return {
       lua_ls = {},
       protols = {},
       postgres_lsp = {},
+      ts_ls = {},
+      tofu_ls = {
+        cmd = { "tofu-ls" },
+      },
+      svelte = {},
+    },
+  },
+  keys = {
+    { "<leader>rn", vim.lsp.buf.rename, mode = "n", desc = "Lsp Rename" },
+    { "<leader>ca", vim.lsp.buf.code_action, mode = { "n", "v" }, desc = "Lsp Code Action" },
+    { "<leader>gD", vim.lsp.buf.declaration, mode = "n", desc = "Go To Declaration" },
+    { "<leader>gd", vim.lsp.buf.definition, mode = "n", desc = "Go To Definition" },
+    { "<leader>gi", vim.lsp.buf.implementation, mode = "n", desc = "Go To Implementation" },
+    { "<leader>gr", vim.lsp.buf.references, mode = "n", desc = "Go To References" },
+    { "<leader>D", vim.lsp.buf.type_definition, mode = "n", desc = "Type Definition" },
+    { "<C-k>", vim.lsp.buf.signature_help, mode = "n", desc = "Signature Help" },
+    {
+      "<leader>ih",
+      function()
+        vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled())
+      end,
+      mode = "n",
+      desc = "Inlay Hints",
     },
   },
   config = function(_, opts)
@@ -33,7 +56,8 @@ return {
       lspconfig[server].setup(config)
     end
 
-    lspconfig["rust_analyzer"].setup({
+    lspconfig.rust_analyzer.setup({
+      capabilities = cmp.get_lsp_capabilities(),
       settings = {
         ["rust-analyzer"] = {
           check = {
