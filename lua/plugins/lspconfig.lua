@@ -1,6 +1,7 @@
 return {
   "neovim/nvim-lspconfig",
   event = { "BufReadPost", "BufWritePost", "BufNewFile" },
+  branch = "master",
   dependencies = {
     "j-hui/fidget.nvim",
     "saghen/blink.cmp",
@@ -12,9 +13,12 @@ return {
       postgres_lsp = {},
       ts_ls = {},
       tofu_ls = {
-        cmd = { "tofu-ls" },
+        cmd = { "tofu-ls", "serve" },
+        filetypes = { "opentofu", "opentofu-vars" },
+        root_markers = { ".terraform", ".git" },
       },
       svelte = {},
+      emmet_language_server = {},
     },
   },
   keys = {

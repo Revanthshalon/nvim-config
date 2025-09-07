@@ -10,6 +10,7 @@ return {
       "tofu_ls",
       "svelte",
       "dockerls",
+      "emmet_language_server",
     },
     automatic_enable = true,
   },
