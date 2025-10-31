@@ -8,6 +8,7 @@ return {
     { "<c-space>", desc = "Increment Selection" },
     { "<bs>", desc = "Decrement Selection", mode = "x" },
   },
+  dependencies = { "nvim-treesitter/nvim-treesitter-textobjects" },
   opts_extend = { "ensure_installed" },
   ---@type TSConfig
   ---@diagnostic disable-next-line: missing-fields
@@ -17,6 +18,7 @@ return {
     ensure_installed = {
       "html",
       "javascript",
+      "svelte",
       "json",
       "lua",
       "markdown",

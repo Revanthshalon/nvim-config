@@ -44,6 +44,9 @@ opt.smartcase = true
 opt.background = "dark"
 opt.splitright = true
 opt.splitbelow = true
+opt.termguicolors = true
+opt.foldmethod = "expr"
+opt.foldexpr = "nvim_treesitter#foldexpr()"
 
 -- Setup lazy.nvim
 require("lazy").setup({

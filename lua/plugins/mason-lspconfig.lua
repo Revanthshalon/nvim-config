@@ -11,6 +11,8 @@ return {
       "svelte",
       "dockerls",
       "emmet_language_server",
+      "tailwindcss",
+      "rust_analyzer",
     },
     automatic_enable = true,
   },

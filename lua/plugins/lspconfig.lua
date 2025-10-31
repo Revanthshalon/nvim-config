@@ -15,10 +15,40 @@ return {
       tofu_ls = {
         cmd = { "tofu-ls", "serve" },
         filetypes = { "opentofu", "opentofu-vars" },
-        root_markers = { ".terraform", ".git" },
+        root_dir = vim.fs.root(0, { ".terraform", ".git" }),
       },
       svelte = {},
       emmet_language_server = {},
+      rust_analyzer = {
+        settings = {
+          ["rust-analyzer"] = {
+            check = {
+              command = "clippy",
+            },
+            checkOnSave = true,
+            diagnostics = {
+              enable = true,
+            },
+            inlayHints = {
+              enable = true,
+              parameterHints = true,
+              typeHints = true,
+              chainingHints = true,
+            },
+            hover = {
+              actions = {
+                enable = true,
+              },
+            },
+            cargo = {
+              allFeatures = true, -- Enable all features for cargo
+            },
+            procMacro = {
+              enable = true, -- Enable proc-macro support
+            },
+          },
+        },
+      },
     },
   },
   keys = {
@@ -52,44 +82,13 @@ return {
       },
     })
 
-    local lspconfig = require("lspconfig")
     local cmp = require("blink.cmp")
+    local capabilities = cmp.get_lsp_capabilities()
 
+    -- Configure servers using the new vim.lsp.config API
     for server, config in pairs(opts.servers) do
-      config.capabilities = cmp.get_lsp_capabilities(config.capabilities)
-      lspconfig[server].setup(config)
+      config.capabilities = cmp.get_lsp_capabilities(config.capabilities or capabilities)
+      vim.lsp.config[server] = config
     end
-
-    lspconfig.rust_analyzer.setup({
-      capabilities = cmp.get_lsp_capabilities(),
-      settings = {
-        ["rust-analyzer"] = {
-          check = {
-            command = "clippy",
-          },
-          checkOnSave = true,
-          diagnostics = {
-            enable = true,
-          },
-          inlayHints = {
-            enable = true,
-            parameterHints = true,
-            typeHints = true,
-            chainingHints = true,
-          },
-          hover = {
-            actions = {
-              enable = true,
-            },
-          },
-          cargo = {
-            allFeatures = true, -- Enable all features for cargo
-          },
-          procMacro = {
-            enable = true, -- Enable proc-macro support
-          },
-        },
-      },
-    })
   end,
 }

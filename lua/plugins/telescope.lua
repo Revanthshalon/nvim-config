@@ -8,6 +8,7 @@ return {
     { "<leader>fg", "<cmd>Telescope live_grep<cr>", desc = "Telescope Search String" },
     { "<leader>fb", "<cmd>Telescope buffers<cr>", desc = "Telescope Find Buffers" },
     { "<leader>ld", "<cmd>Telescope diagnostics<cr>", desc = "List Diagnostics" },
+    { "<leader>lsd", "<cmd>Telescope lsp_document_symbols<cr>", desc = "List Document Symbols" },
   },
   opts = {},
 }
